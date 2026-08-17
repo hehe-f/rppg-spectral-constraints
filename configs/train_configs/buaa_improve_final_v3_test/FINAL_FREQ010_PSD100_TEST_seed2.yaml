@@ -1,0 +1,21 @@
+# Auto-generated and checkpoint-locked held-out reevaluation.
+BASE: ['../buaa_improve_final_v3/FINAL_FREQ010_PSD100.yaml']
+
+TOOLBOX_MODE: "only_test"
+
+TEST:
+  METRICS: ['MAE', 'RMSE', 'Pearson']
+  OUTPUT_SAVE_DIR: "runs/buaa_improve_final_v3_test/BUAA_PHYSFORMER_DN160_128/saved_test_outputs"
+  DATA:
+    FILE_LIST_PATH: "PreprocessedData/DataFileLists/buaa_physllm_aligned_final_v1/BUAA_PHYSFORMER_DN160_128_test.csv"
+    DO_PREPROCESS: False
+    PREPROCESS:
+      STYLE_AUG:
+        PROB: 0.0
+
+INFERENCE:
+  MODEL_PATH: "runs/buaa_improve_final_v3/BUAA_PHYSFORMER_DN160_128/PreTrainedModels/buaa_improve_final_v3_freq010_psd100_seed2_Epoch1.pth"
+  EVALUATION_METHOD: "FFT"
+
+LOG:
+  PATH: "runs/buaa_improve_final_v3_test"

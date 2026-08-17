@@ -1,0 +1,12 @@
+BASE: ['../rhythmformer_crossdataset_seed0/COHFACE_RHYTHMFORMER_FREQ_PSD.yaml']
+
+TRAIN:
+  RUN_TEST_AFTER_TRAIN: False
+  MODEL_FILE_NAME: cohface_rhythmformer_freq010_psd100_nostyle_e5
+  DATA:
+    PREPROCESS:
+      STYLE_AUG:
+        PROB: 0.0
+
+LOG:
+  PATH: "runs/rhythmformer_cohface_style_ablation"

@@ -1,0 +1,13 @@
+variant,seed,criterion,selected_epoch,validation_value,mae,rmse,pearson,snr_db,source
+Baseline,0,HR-MAE,2,0.29296875,1.6479492188,4.3994113528,0.9415487924,15.6969545641,results/cohface_rhythmformer_style_v1_multiseed_results.csv
+Baseline,0,Waveform loss,4,8.901547023228,0.62255859375,1.4427037795599762,0.9953531545958836,16.316973262208737,logs/cohface_checkpoint_selection_audit_test/BASELINE_SEED0_LOSS_EPOCH4.log
+Baseline,1,HR-MAE,4,0.18310546875,0.6042480469,1.431505392,0.9953726626,16.3500629717,results/cohface_rhythmformer_style_v1_multiseed_results.csv
+Baseline,1,Waveform loss,3,9.152272973742,0.8056640625,1.8929953100566532,0.9901973372206733,16.34053077793024,logs/cohface_checkpoint_selection_audit_test/BASELINE_SEED1_LOSS_EPOCH3.log
+Baseline,2,HR-MAE,4,0.2197265625,1.1535644531,3.8631348616,0.9585910809,16.6782657622,results/cohface_rhythmformer_style_v1_multiseed_results.csv
+Baseline,2,Waveform loss,4,8.9937622462,1.1535644531,3.8631348616,0.9585910809,16.6782657622,same checkpoint as HR-MAE
+Freq+PSD+LightStyle,0,HR-MAE,3,0.238037109375,1.0620117188,2.3845928608,0.9829895075,15.960648111,results/cohface_rhythmformer_style_v1_multiseed_results.csv
+Freq+PSD+LightStyle,0,Waveform loss,3,8.874855186258,1.0620117188,2.3845928608,0.9829895075,15.960648111,same checkpoint as HR-MAE
+Freq+PSD+LightStyle,1,HR-MAE,4,0.32958984375,0.8056640625,1.8929953101,0.9901973372,16.1079853294,results/cohface_rhythmformer_style_v1_multiseed_results.csv
+Freq+PSD+LightStyle,1,Waveform loss,3,9.175047840391,0.8056640625,1.8929953100566532,0.9901973372206733,16.120032812280485,logs/cohface_checkpoint_selection_audit_test/STYLE_SEED1_LOSS_EPOCH3.log
+Freq+PSD+LightStyle,2,HR-MAE,3,0.164794921875,0.8605957031,2.037660314,0.9878606363,15.8052297164,results/cohface_rhythmformer_style_v1_multiseed_results.csv
+Freq+PSD+LightStyle,2,Waveform loss,4,8.518677668912,1.06201171875,2.384592860756793,0.9829895075015216,16.284585565011387,logs/cohface_checkpoint_selection_audit_test/STYLE_SEED2_LOSS_EPOCH4.log

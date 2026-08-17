@@ -1,0 +1,11 @@
+fold,variant,config,train_subjects,test_subjects
+1,BASE,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F01_BASE.yaml,1|3|4|5|6|8|9|10|12|13,2|7|11
+1,FREQPSD,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F01_FREQPSD.yaml,1|3|4|5|6|8|9|10|12|13,2|7|11
+2,BASE,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F02_BASE.yaml,1|2|3|4|5|6|7|9|10|11,8|12|13
+2,FREQPSD,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F02_FREQPSD.yaml,1|2|3|4|5|6|7|9|10|11,8|12|13
+3,BASE,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F03_BASE.yaml,2|3|5|6|7|8|9|11|12|13,1|4|10
+3,FREQPSD,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F03_FREQPSD.yaml,2|3|5|6|7|8|9|11|12|13,1|4|10
+4,BASE,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F04_BASE.yaml,1|2|4|5|6|7|8|10|11|12|13,3|9
+4,FREQPSD,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F04_FREQPSD.yaml,1|2|4|5|6|7|8|10|11|12|13,3|9
+5,BASE,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F05_BASE.yaml,1|2|3|4|7|8|9|10|11|12|13,5|6
+5,FREQPSD,configs/train_configs/buaa_audit_20260808/finalcv/BUAA_AUDIT_F05_FREQPSD.yaml,1|2|3|4|7|8|9|10|11|12|13,5|6

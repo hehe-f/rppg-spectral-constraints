@@ -1,0 +1,21 @@
+BASE: ['../rhythmformer_crossdataset_seed0/COHFACE_RHYTHMFORMER_FREQ_PSD.yaml']
+
+TRAIN:
+  RUN_TEST_AFTER_TRAIN: False
+  MODEL_FILE_NAME: cohface_rhythmformer_freq010_psd100_lightaug_p050_e5
+  DATA:
+    PREPROCESS:
+      STYLE_AUG:
+        PROB: 0.50
+        GAMMA_RANGE: [1.0, 1.0]
+        BRIGHTNESS_RANGE: [0.0, 0.0]
+        CONTRAST_RANGE: [0.95, 1.05]
+        SATURATION_RANGE: [1.0, 1.0]
+        HUE_RANGE: [0.0, 0.0]
+        NOISE_STD: 0.005
+        JPEG_QUALITY_RANGE: [95, 95]
+        FLICKER_AMPL: 0.03
+
+LOG:
+  PATH: "runs/rhythmformer_cohface_style_v1"
+

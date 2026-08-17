@@ -1,0 +1,62 @@
+# Datasets and preprocessing caches
+data/
+datasets/
+PreprocessedData/
+DataFileLists/
+
+# Training and evaluation outputs
+runs/
+logs/
+model_outputs/
+checkpoints/
+final_model_release/
+tensorboard/
+
+# Model parameters and serialized arrays
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.pickle
+*.pkl
+*.npy
+*.npz
+
+# Raw data and media
+*.avi
+*.mp4
+*.mov
+*.mkv
+*.mat
+*.hdf5
+*.h5
+*.xls
+*.xlsx
+
+# Manuscripts, figures, and archives
+*.doc
+*.docx
+*.pdf
+*.ppt
+*.pptx
+*.zip
+*.tar
+*.gz
+*.7z
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+
+# Local settings and Python artifacts
+.env
+.env.*
+*.key
+*.pem
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/

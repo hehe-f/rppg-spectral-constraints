@@ -1,0 +1,5 @@
+dataset,model,variant,seed,fold,epochs,best_epoch,best_valid_record_hr_mae,mae,rmse,pearson,snr_db,delta_mae_vs_baseline,delta_rmse_vs_baseline,delta_pearson_vs_baseline,delta_snr_vs_baseline,evidence_level
+TokyoTech,RhythmFormer,Baseline,0,1,10,0,8.2031250000,1.6927083333,3.1004898177,0.8805038876,12.3574285353,0.0000000000,0.0000000000,0.0000000000,0.0000000000,multiseed_reference_seed0
+TokyoTech,RhythmFormer,Freq+PSD,0,1,10,0,8.2031250000,1.6927083333,3.1004898177,0.8805038876,12.4867583992,0.0000000000,0.0000000000,0.0000000000,0.1293298639,multiseed_method_seed0
+TokyoTech,RhythmFormer,Freq+PSD+LightStyle,0,1,10,7,7.4218750000,1.6927083333,3.1004898177,0.8805038876,12.7699916927,0.0000000000,0.0000000000,0.0000000000,0.4125631574,exploratory_seed0
+

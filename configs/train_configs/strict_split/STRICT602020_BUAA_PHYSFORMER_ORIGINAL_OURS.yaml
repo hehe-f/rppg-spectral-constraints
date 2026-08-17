@@ -1,0 +1,23 @@
+BASE: ['../BUAA_BUAA_PHYSFORMER_FINETUNE_FROM_PURE_OURS.yaml']
+
+TRAIN:
+  MODEL_FILE_NAME: strict602020_BUAA_PhysFormer_OriginalOurs
+  DATA:
+    DO_PREPROCESS: False
+    FILE_LIST_PATH: "PreprocessedData/DataFileLists/BUAA_PHYSFORMER_DN160_128_0.0_0.6.csv"
+    BEGIN: 0.0
+    END: 0.6
+VALID:
+  DATA:
+    DO_PREPROCESS: False
+    FILE_LIST_PATH: "PreprocessedData/DataFileLists/BUAA_PHYSFORMER_DN160_128_0.6_0.8.csv"
+    BEGIN: 0.6
+    END: 0.8
+TEST:
+  DATA:
+    DO_PREPROCESS: False
+    FILE_LIST_PATH: "PreprocessedData/DataFileLists/BUAA_PHYSFORMER_DN160_128_0.8_1.0.csv"
+    BEGIN: 0.8
+    END: 1.0
+LOG:
+  PATH: "runs/strict_split_seed0"

@@ -1,0 +1,20 @@
+BASE: ['../rhythmformer_tokyotech_tune_v1/TOKYOTECH_RHYTHMFORMER_FREQ010_PSD100_E10.yaml']
+
+TRAIN:
+  MODEL_FILE_NAME: tokyotech_rhythmformer_freq010_psd100_lightaug_p025_e10
+  DATA:
+    PREPROCESS:
+      STYLE_AUG:
+        PROB: 0.25
+        GAMMA_RANGE: [1.0, 1.0]
+        BRIGHTNESS_RANGE: [0.0, 0.0]
+        CONTRAST_RANGE: [0.95, 1.05]
+        SATURATION_RANGE: [1.0, 1.0]
+        HUE_RANGE: [0.0, 0.0]
+        NOISE_STD: 0.005
+        JPEG_QUALITY_RANGE: [95, 95]
+        FLICKER_AMPL: 0.03
+
+LOG:
+  PATH: "runs/rhythmformer_tokyotech_style_v1"
+

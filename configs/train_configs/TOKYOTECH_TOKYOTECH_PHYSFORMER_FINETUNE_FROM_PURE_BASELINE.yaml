@@ -1,0 +1,134 @@
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"  # "train_and_test"  or "only_test"
+
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 20
+  LR: 1e-4
+  INIT_MODEL_PATH: "./final_model_release/PURE_PhysFormer_DiffNormalized.pth"
+  MODEL_FILE_NAME: TOKYOTECH_physformer_ft_from_PURE_baseline_bestsel
+  PLOT_LOSSES_AND_LR: True
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.0
+    FREQ_BAND_LOW: 0.7
+    FREQ_BAND_HIGH: 3.0
+  DATA:
+    FS: 30
+    DATASET: TokyoTech
+    DO_PREPROCESS: True
+    DATA_FORMAT: NCDHW
+    DATA_PATH: "./data/TokyoTech-IBI_raw/Main"
+    CACHED_PATH: "PreprocessedData"
+    EXP_DATA_NAME: "TOKYOTECH_PHYSFORMER_DN160_128"
+    BEGIN: 0.0
+    END: 0.8
+    PREPROCESS:
+      DATA_TYPE: ['DiffNormalized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 160
+      STYLE_AUG:
+        PROB: 0.0
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 128
+        W: 128
+
+VALID:
+  DATA:
+    FS: 30
+    DATASET: TokyoTech
+    DO_PREPROCESS: True
+    DATA_FORMAT: NCDHW
+    DATA_PATH: "./data/TokyoTech-IBI_raw/Main"
+    CACHED_PATH: "PreprocessedData"
+    EXP_DATA_NAME: "TOKYOTECH_PHYSFORMER_DN160_128"
+    BEGIN: 0.8
+    END: 1.0
+    PREPROCESS:
+      DATA_TYPE: ['DiffNormalized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 160
+      STYLE_AUG:
+        PROB: 0.0
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 128
+        W: 128
+
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR', 'BA']
+  USE_LAST_EPOCH: False
+  DATA:
+    FS: 30
+    DATASET: TokyoTech
+    DO_PREPROCESS: True
+    DATA_FORMAT: NCDHW
+    DATA_PATH: "./data/TokyoTech-IBI_raw/Main"
+    CACHED_PATH: "PreprocessedData"
+    EXP_DATA_NAME: "TOKYOTECH_PHYSFORMER_DN160_128"
+    BEGIN: 0.0
+    END: 1.0
+    PREPROCESS:
+      DATA_TYPE: ['DiffNormalized']
+      DATA_AUG: ['None']
+      LABEL_TYPE: DiffNormalized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 160
+      STYLE_AUG:
+        PROB: 0.0
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 128
+        W: 128
+
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 1
+LOG:
+  PATH: runs/exp
+
+MODEL:
+  DROP_RATE: 0.1
+  NAME: PhysFormer
+  PHYSFORMER:
+    PATCH_SIZE: 4
+    DIM: 96
+    FF_DIM: 144
+    NUM_HEADS: 4
+    NUM_LAYERS: 12
+    THETA: 0.7
+
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: ""

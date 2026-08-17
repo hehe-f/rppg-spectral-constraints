@@ -1,0 +1,13 @@
+variant,seed,criterion,selected_epoch,validation_value,mae,rmse,pearson,snr_db,source
+Baseline,0,HR-MAE,1,2.490234375,2.4169921875,2.732630582,0.9746604384,11.7718641801,results/buaa_rhythmformer_multiseed_results.csv
+Baseline,0,Waveform loss,4,7.540464849472,2.2705078125,2.5874299413069863,0.9764850511038486,13.283003036028907,logs/buaa_checkpoint_selection_audit_test/BASELINE_SEED0_LOSS_EPOCH4.log
+Baseline,1,HR-MAE,1,2.490234375,2.3071289062,2.6060224914,0.9767110664,11.9573322066,results/buaa_rhythmformer_multiseed_results.csv
+Baseline,1,Waveform loss,4,7.712833061218,2.30712890625,2.606022491404863,0.9767110664223052,13.378666364632346,logs/buaa_checkpoint_selection_audit_test/BASELINE_SEED1_LOSS_EPOCH4.log
+Baseline,2,HR-MAE,1,2.490234375,2.3071289062,2.6060224914,0.9767110664,12.0135979625,results/buaa_rhythmformer_multiseed_results.csv
+Baseline,2,Waveform loss,4,7.586171245575,2.30712890625,2.606022491404863,0.9767110664223052,13.297456591543769,logs/buaa_checkpoint_selection_audit_test/BASELINE_SEED2_LOSS_EPOCH4.log
+Freq+PSD,0,HR-MAE,1,2.490234375,2.2705078125,2.5874299413,0.9764850511,12.9665815674,results/buaa_rhythmformer_multiseed_results.csv
+Freq+PSD,0,Waveform loss,4,7.245612392426,2.2705078125,2.5874299413069863,0.9764850511038486,13.952869060260424,logs/buaa_checkpoint_selection_audit_test/FREQPSD_SEED0_LOSS_EPOCH4.log
+Freq+PSD,1,HR-MAE,1,2.490234375,2.2705078125,2.5874299413,0.9764850511,12.8169217379,results/buaa_rhythmformer_multiseed_results.csv
+Freq+PSD,1,Waveform loss,2,7.301638088226,2.2705078125,2.5874299413069863,0.9764850511038486,13.793456448079356,logs/buaa_checkpoint_selection_audit_test/FREQPSD_SEED1_LOSS_EPOCH2.log
+Freq+PSD,2,HR-MAE,1,2.490234375,2.2705078125,2.5874299413,0.9764850511,12.8183303917,results/buaa_rhythmformer_multiseed_results.csv
+Freq+PSD,2,Waveform loss,3,7.446127643585,2.2705078125,2.5874299413069863,0.9764850511038486,13.817866115123755,logs/buaa_checkpoint_selection_audit_test/FREQPSD_SEED2_LOSS_EPOCH3.log

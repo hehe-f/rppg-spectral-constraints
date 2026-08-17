@@ -1,0 +1,137 @@
+BASE: ['']
+TOOLBOX_MODE: "train_and_test"
+
+TRAIN:
+  BATCH_SIZE: 4
+  EPOCHS: 5
+  LR: 1e-4
+  INIT_MODEL_PATH: "./final_model_release/PURE_cross_RhythmFormer.pth"
+  MODEL_FILE_NAME: tokyotech_rhythmformer_seed0_override_me
+  MODEL_SELECTION_METRIC: record_hr_mae
+  RUN_TEST_AFTER_TRAIN: True
+  PLOT_LOSSES_AND_LR: True
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.0
+    PSD_ALIGN_WEIGHT: 0.0
+    PSD_LOSS_TYPE: mse
+    FREQ_BAND_LOW: 0.75
+    FREQ_BAND_HIGH: 2.50
+  DATA:
+    FS: 30
+    DATASET: TokyoTech
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "./data/TokyoTech-IBI_raw/Main"
+    CACHED_PATH: "PreprocessedData"
+    FILE_LIST_PATH: "PreprocessedData/DataFileLists/rhythmformer_crossdataset_seed0/TOKYOTECH_RHYTHMFORMER_STD160_128_FP16_fold01_train.csv"
+    EXP_DATA_NAME: "TOKYOTECH_RHYTHMFORMER_STD160_128_FP16"
+    BEGIN: 0.0
+    END: 1.0
+    PREPROCESS:
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      CACHE_DTYPE: float16
+      LABEL_TYPE: Standardized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 160
+      STYLE_AUG:
+        PROB: 0.0
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 128
+        W: 128
+
+VALID:
+  DATA:
+    FS: 30
+    DATASET: TokyoTech
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "./data/TokyoTech-IBI_raw/Main"
+    CACHED_PATH: "PreprocessedData"
+    FILE_LIST_PATH: "PreprocessedData/DataFileLists/rhythmformer_crossdataset_seed0/TOKYOTECH_RHYTHMFORMER_STD160_128_FP16_fold01_valid.csv"
+    EXP_DATA_NAME: "TOKYOTECH_RHYTHMFORMER_STD160_128_FP16"
+    BEGIN: 0.0
+    END: 1.0
+    PREPROCESS:
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      CACHE_DTYPE: float16
+      LABEL_TYPE: Standardized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 160
+      STYLE_AUG:
+        PROB: 0.0
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 128
+        W: 128
+
+TEST:
+  METRICS: ['MAE', 'RMSE', 'MAPE', 'Pearson', 'SNR', 'BA']
+  USE_LAST_EPOCH: False
+  DATA:
+    FS: 30
+    DATASET: TokyoTech
+    DO_PREPROCESS: False
+    DATA_FORMAT: NDCHW
+    DATA_PATH: "./data/TokyoTech-IBI_raw/Main"
+    CACHED_PATH: "PreprocessedData"
+    FILE_LIST_PATH: "PreprocessedData/DataFileLists/rhythmformer_crossdataset_seed0/TOKYOTECH_RHYTHMFORMER_STD160_128_FP16_fold01_test.csv"
+    EXP_DATA_NAME: "TOKYOTECH_RHYTHMFORMER_STD160_128_FP16"
+    BEGIN: 0.0
+    END: 1.0
+    PREPROCESS:
+      DATA_TYPE: ['Standardized']
+      DATA_AUG: ['None']
+      CACHE_DTYPE: float16
+      LABEL_TYPE: Standardized
+      DO_CHUNK: True
+      CHUNK_LENGTH: 160
+      STYLE_AUG:
+        PROB: 0.0
+      CROP_FACE:
+        DO_CROP_FACE: True
+        BACKEND: 'HC'
+        USE_LARGE_FACE_BOX: True
+        LARGE_BOX_COEF: 1.5
+        DETECTION:
+          DO_DYNAMIC_DETECTION: False
+          DYNAMIC_DETECTION_FREQUENCY: 32
+          USE_MEDIAN_FACE_BOX: False
+      RESIZE:
+        H: 128
+        W: 128
+
+DEVICE: cuda:0
+NUM_OF_GPU_TRAIN: 1
+MODEL:
+  NAME: RhythmFormer
+  DROP_RATE: 0.0
+  MODEL_DIR: "PreTrainedModels"
+LOG:
+  PATH: "runs/rhythmformer_crossdataset_seed0"
+INFERENCE:
+  BATCH_SIZE: 4
+  EVALUATION_METHOD: "FFT"
+  EVALUATION_WINDOW:
+    USE_SMALLER_WINDOW: False
+    WINDOW_SIZE: 10
+  MODEL_PATH: ""
+

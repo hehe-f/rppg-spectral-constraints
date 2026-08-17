@@ -1,0 +1,19 @@
+BASE: ['../STRICT602020_BUAA_TSCAN_FREQ_PSD_MID.yaml']
+
+TRAIN:
+  MODEL_FILE_NAME: repair_BUAA_TSCAN_AlignedAugFreqPsdW10
+  MODEL_SELECTION_METRIC: hr_mae
+  RUN_TEST_AFTER_TRAIN: False
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.1
+    FREQ_BAND_LOW: 0.75
+    FREQ_BAND_HIGH: 2.5
+    PSD_ALIGN_WEIGHT: 0.1
+    PSD_LOSS_TYPE: mse
+  DATA:
+    PREPROCESS:
+      STYLE_AUG:
+        PROB: 0.5
+
+LOG:
+  PATH: "runs/strict_split_repair_seed0"

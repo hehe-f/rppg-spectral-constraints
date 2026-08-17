@@ -1,0 +1,18 @@
+BASE: ['BUAA_RHYTHMFORMER_COMMON.yaml']
+
+TRAIN:
+  MODEL_FILE_NAME: buaa_rhythmformer_baseline
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.0
+    PSD_ALIGN_WEIGHT: 0.0
+  DATA:
+    DO_PREPROCESS: True
+
+VALID:
+  DATA:
+    DO_PREPROCESS: True
+
+TEST:
+  DATA:
+    DO_PREPROCESS: True
+

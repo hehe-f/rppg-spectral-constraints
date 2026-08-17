@@ -1,0 +1,4 @@
+dataset,model,variant,num_seeds,fold,epochs,mae_mean,mae_sd,rmse_mean,rmse_sd,pearson_mean,pearson_sd,snr_mean_db,snr_sd_db,delta_mae_mean_vs_baseline,delta_rmse_mean_vs_baseline,delta_pearson_mean_vs_baseline,delta_snr_mean_vs_baseline,protocol
+COHFACE,RhythmFormer,Baseline,3,1,5,1.1352539063,0.5220914586,3.2313505355,1.5816067856,0.9651708453,0.0275085846,16.2417610993,0.4995396766,0.0000000000,0.0000000000,0.0000000000,0.0000000000,locked_fold01
+COHFACE,RhythmFormer,Freq+PSD+LightStyle,3,1,5,0.9094238281,0.1349691430,2.1050828283,0.2526388421,0.9870158270,0.0036774284,15.9579543856,0.1513957808,-0.2258300781,-1.1262677072,0.0218449817,-0.2838067137,locked_fold01
+

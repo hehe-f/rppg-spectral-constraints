@@ -1,0 +1,18 @@
+BASE: ['../STRICT602020_BUAA_TSCAN_ORIGINAL_OURS.yaml']
+
+TRAIN:
+  MODEL_FILE_NAME: multiseed_BUAA_TSCAN_NoAugOriginalHrSel
+  MODEL_SELECTION_METRIC: hr_mae
+  RUN_TEST_AFTER_TRAIN: False
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.1
+    FREQ_BAND_LOW: 0.7
+    FREQ_BAND_HIGH: 3.0
+    PSD_ALIGN_WEIGHT: 0.0
+  DATA:
+    PREPROCESS:
+      STYLE_AUG:
+        PROB: 0.0
+
+LOG:
+  PATH: "runs/strict_split_tscan_sixch_multiseed"

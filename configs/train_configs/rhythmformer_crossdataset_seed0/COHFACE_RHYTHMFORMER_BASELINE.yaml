@@ -1,0 +1,7 @@
+BASE: ['COHFACE_RHYTHMFORMER_COMMON.yaml']
+TRAIN:
+  MODEL_FILE_NAME: cohface_rhythmformer_baseline
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.0
+    PSD_ALIGN_WEIGHT: 0.0
+

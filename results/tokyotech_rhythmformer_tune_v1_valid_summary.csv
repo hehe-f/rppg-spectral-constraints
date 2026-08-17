@@ -1,0 +1,7 @@
+dataset,model,variant,freq_weight,psd_weight,epochs,best_epoch,best_valid_record_hr_mae,valid_mae,valid_rmse,valid_pearson,valid_snr_db,selection_role
+TokyoTech,RhythmFormer,Baseline,0.00,0.00,10,0,8.2031250000,8.2031250000,13.6159570765,0.6815805647,1.5191286365,reference
+TokyoTech,RhythmFormer,Freq005_PSD050,0.05,0.50,10,0,8.2031250000,8.2031250000,13.6159570765,0.6815805647,1.5722013097,candidate
+TokyoTech,RhythmFormer,Freq010_PSD025,0.10,0.25,10,0,8.2031250000,8.2031250000,13.6159570765,0.6815805647,1.5725961133,candidate
+TokyoTech,RhythmFormer,Freq010_PSD050,0.10,0.50,10,0,8.2031250000,8.2031250000,13.6159570765,0.6815805647,1.5725032497,candidate
+TokyoTech,RhythmFormer,Freq010_PSD100,0.10,1.00,10,0,8.2031250000,8.2031250000,13.6159570765,0.6815805647,1.6116201989,locked_by_snr_tiebreak
+

@@ -1,0 +1,10 @@
+dataset,model,baseline_mae,baseline_rmse,baseline_pearson,original_ours_mae,original_ours_rmse,original_ours_pearson,new_method,new_scope,new_mae_mean,new_mae_std,new_rmse_mean,new_rmse_std,new_pearson_mean,new_pearson_std,mae_improvement_vs_original_ours_percent,notes
+BUAA,EFFICIENTPHYS,30.66,32.85,-0.14,25.72,28.14,-0.03,FREQ_PSD_MID,seed0,19.4712,,21.8838,,-0.0317,,24.30,"Improves MAE vs original Ours, but Pearson remains weak; not recommended as main evidence."
+BUAA,PHYSFORMER,10.10,15.71,0.32,8.31,12.21,0.43,FREQ_PSD,seeds0-4,3.8377,0.9541,7.7144,0.7392,0.7256,0.0645,53.82,"Main BUAA result; stable and strong across 5 seeds."
+BUAA,TSCAN,21.04,24.21,0.08,21.21,25.36,0.01,FREQ_PSD_MID,seeds0-4,13.1283,4.4938,17.1941,3.5896,0.2535,0.2263,38.10,"Cross-model evidence; improved but seed variance is high."
+COHFACE,EFFICIENTPHYS,0.62,1.78,0.99,0.77,2.27,0.98,,,,,,,,,,,"Not rerun with Ours++ in current validation."
+COHFACE,PHYSFORMER,0.47,1.58,0.99,0.55,2.02,0.99,FREQ_PSD,seed0,0.6360,,2.3464,,0.9798,,-15.63,"Worse than original Ours; keep original Ours for COHFACE."
+COHFACE,TSCAN,0.46,1.34,0.99,0.43,1.24,0.99,FREQ_PSD_MID,seed0,0.5502,,1.7120,,0.9890,,-27.96,"Worse than original Ours; keep original Ours for COHFACE."
+TOKYOTECH,EFFICIENTPHYS,8.88,14.77,0.50,3.86,9.81,0.70,,,,,,,,,,,"Not rerun with Ours++ in current validation."
+TOKYOTECH,PHYSFORMER,1.27,4.72,0.90,0.89,3.68,0.95,FREQ_PSD,seeds0-4,0.4861,0.2157,2.5132,1.4751,0.9738,0.0247,45.38,"Strong TOKYOTECH improvement; good secondary evidence."
+TOKYOTECH,TSCAN,2.07,6.94,0.84,1.20,3.53,0.96,FREQ_PSD_MID,seeds0-4,1.1849,0.3698,3.7671,1.6074,0.9495,0.0356,1.26,"Roughly comparable to original Ours; MAE slightly better, RMSE/Pearson slightly worse."

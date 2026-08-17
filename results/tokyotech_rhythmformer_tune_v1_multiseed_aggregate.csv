@@ -1,0 +1,4 @@
+dataset,model,variant,num_seeds,fold,epochs,mae_mean,mae_sd,rmse_mean,rmse_sd,pearson_mean,pearson_sd,snr_mean_db,snr_sd_db,delta_mae_mean_vs_baseline,delta_rmse_mean_vs_baseline,delta_pearson_mean_vs_baseline,delta_snr_mean_vs_baseline,protocol
+TokyoTech,RhythmFormer,Baseline,3,1,10,1.6927083333,0.0000000000,3.1004898177,0.0000000000,0.8805038876,0.0000000000,12.3572168544,0.0003052121,0.0000000000,0.0000000000,0.0000000000,0.0000000000,locked_fold01_trainvalid_tuned
+TokyoTech,RhythmFormer,Freq+PSD,3,1,10,1.6927083333,0.0000000000,3.1004898177,0.0000000000,0.8805038876,0.0000000000,12.4725750773,0.0130080522,0.0000000000,0.0000000000,0.0000000000,0.1153582229,locked_fold01_trainvalid_tuned
+

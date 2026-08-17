@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+CONDA_ENV="${CONDA_ENV:-rppg311}"
+CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
+SEEDS="${SEEDS:-1 2}"
+SKIP_DONE="${SKIP_DONE:-1}"
+LOG_DIR="${LOG_DIR:-logs/rhythmformer_cohface_style_ablation}"
+CONFIG="configs/train_configs/rhythmformer_cohface_style_ablation/COHFACE_RHYTHMFORMER_FREQPSD_NOSTYLE_E5.yaml"
+
+export CUDA_VISIBLE_DEVICES PYTHONUNBUFFERED=1
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+export MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}"
+export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
+export NUMEXPR_NUM_THREADS="${NUMEXPR_NUM_THREADS:-1}"
+
+run_python() { conda run --no-capture-output -n "$CONDA_ENV" python "$@"; }
+log_line() { mkdir -p "$LOG_DIR"; echo "$1" | tee -a "$LOG_DIR/_run.log"; }
+
+run_python tools/prepare_rhythmformer_crossdataset_seed0.py --dataset COHFACE --check-only
+
+log_line "==== $(date '+%F %T') COHFACE RHYTHMFORMER FREQ+PSD NO-STYLE TRAIN/VALID START seeds=${SEEDS} ===="
+for seed in $SEEDS; do
+  run_id="COHFACE_RHYTHMFORMER_FREQPSD_NOSTYLE_E5_seed${seed}"
+  log="$LOG_DIR/${run_id}.log"
+  if [[ "$SKIP_DONE" == "1" ]] && grep -q "DONE ${run_id}" "$LOG_DIR/_run.log" 2>/dev/null; then
+    log_line "SKIP ${run_id}"
+    continue
+  fi
+  log_line "==== $(date '+%F %T') RUN ${run_id} ===="
+  run_python main.py --config_file "$CONFIG" --seed "$seed" 2>&1 \
+    | tee -a "$log" \
+    | tee -a "$LOG_DIR/_run.log"
+  grep -q "best trained epoch:" "$log" || exit 3
+  grep -q "Train/Valid-only run complete; test evaluation was intentionally skipped." "$log" || exit 4
+  if grep -q "===Testing===\|FFT MAE" "$log"; then exit 5; fi
+  log_line "==== $(date '+%F %T') DONE ${run_id} ===="
+done
+log_line "==== $(date '+%F %T') COHFACE RHYTHMFORMER FREQ+PSD NO-STYLE TRAIN/VALID FINISHED seeds=${SEEDS} ===="

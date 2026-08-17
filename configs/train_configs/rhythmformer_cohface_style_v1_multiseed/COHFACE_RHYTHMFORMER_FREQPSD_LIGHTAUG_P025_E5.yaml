@@ -1,0 +1,9 @@
+BASE: ['../rhythmformer_cohface_style_v1/COHFACE_RHYTHMFORMER_FREQPSD_LIGHTAUG_P025_E5.yaml']
+
+TRAIN:
+  RUN_TEST_AFTER_TRAIN: False
+  MODEL_FILE_NAME: cohface_rhythmformer_freq010_psd100_lightaug_p025_e5
+
+LOG:
+  PATH: "runs/rhythmformer_cohface_style_v1_multiseed"
+

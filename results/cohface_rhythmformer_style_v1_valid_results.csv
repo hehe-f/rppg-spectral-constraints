@@ -1,0 +1,6 @@
+dataset,model,variant,style_prob,freq_weight,psd_weight,epochs,best_epoch,best_valid_record_hr_mae,valid_snr_db,decision
+COHFACE,RhythmFormer,Baseline,0.00,0.00,0.00,5,2,0.2929687500,,reference
+COHFACE,RhythmFormer,Freq+PSD,0.00,0.10,1.00,5,2,0.2929687500,,reference
+COHFACE,RhythmFormer,Freq+PSD+LightStyle,0.25,0.10,1.00,5,3,0.2380371094,14.6615890662,locked_by_snr_tiebreak
+COHFACE,RhythmFormer,Freq+PSD+LightStyle,0.50,0.10,1.00,5,3,0.2380371094,14.5536853270,rejected_by_snr_tiebreak
+

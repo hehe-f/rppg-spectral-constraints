@@ -1,0 +1,5 @@
+dataset,model,variant,style_prob,freq_weight,psd_weight,epochs,best_epoch,best_valid_record_hr_mae,decision
+TokyoTech,RhythmFormer,Freq+PSD,0.00,0.10,1.00,10,0,8.2031250000,reference
+TokyoTech,RhythmFormer,Freq+PSD+LightStyle,0.25,0.10,1.00,10,0,8.2031250000,no_improvement
+TokyoTech,RhythmFormer,Freq+PSD+LightStyle,0.50,0.10,1.00,10,7,7.4218750000,locked_seed0_candidate
+

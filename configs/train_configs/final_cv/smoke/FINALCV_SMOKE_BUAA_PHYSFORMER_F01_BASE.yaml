@@ -1,0 +1,12 @@
+# One-epoch technical smoke for the locked final-CV data/trainer path.
+# It is not a paper result and never constructs the Test loader.
+BASE: ['../FINALCV_BUAA_PHYSFORMER_F01_BASE.yaml']
+
+TRAIN:
+  EPOCHS: 1
+  MODEL_FILE_NAME: finalcv_SMOKE_BUAA_PHYSFORMER_F01_BASE
+  MODEL_SELECTION_METRIC: hr_mae
+  RUN_TEST_AFTER_TRAIN: False
+
+LOG:
+  PATH: "runs/final_subjectwise_cv_smoke"

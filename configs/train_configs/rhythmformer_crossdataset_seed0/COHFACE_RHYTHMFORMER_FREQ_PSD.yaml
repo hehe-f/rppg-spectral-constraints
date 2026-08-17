@@ -1,0 +1,7 @@
+BASE: ['COHFACE_RHYTHMFORMER_COMMON.yaml']
+TRAIN:
+  MODEL_FILE_NAME: cohface_rhythmformer_freq010_psd100
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.10
+    PSD_ALIGN_WEIGHT: 1.00
+

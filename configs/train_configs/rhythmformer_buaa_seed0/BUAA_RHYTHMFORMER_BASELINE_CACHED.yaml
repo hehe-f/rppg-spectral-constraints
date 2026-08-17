@@ -1,0 +1,18 @@
+BASE: ['BUAA_RHYTHMFORMER_COMMON.yaml']
+
+# Multi-seed baseline that reuses the cache created by the seed0 feasibility run.
+TRAIN:
+  MODEL_FILE_NAME: buaa_rhythmformer_baseline
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.0
+    PSD_ALIGN_WEIGHT: 0.0
+  DATA:
+    DO_PREPROCESS: False
+
+VALID:
+  DATA:
+    DO_PREPROCESS: False
+
+TEST:
+  DATA:
+    DO_PREPROCESS: False

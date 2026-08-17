@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated manuscript."
+title: "Physiological Spectral Constraints for rPPG"
+type: software
+authors:
+  - family-names: Shi
+    given-names: Zhenhao
+    orcid: "https://orcid.org/0009-0006-0664-5194"
+  - family-names: Shao
+    given-names: Hang
+    orcid: "https://orcid.org/0000-0002-1322-4789"
+  - family-names: Liu
+    given-names: Pengwei
+    orcid: "https://orcid.org/0009-0004-6406-4991"
+  - family-names: Zhang
+    given-names: Peijian
+    orcid: "https://orcid.org/0009-0003-1468-1417"
+repository-code: "https://github.com/hehe-f/rppg-spectral-constraints"

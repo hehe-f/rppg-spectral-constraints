@@ -1,0 +1,8 @@
+BASE: ['TOKYOTECH_RHYTHMFORMER_TUNE_COMMON.yaml']
+
+TRAIN:
+  MODEL_FILE_NAME: tokyotech_rhythmformer_tune_freq010_psd050_e10
+  LOSS:
+    FREQ_PRIOR_WEIGHT: 0.10
+    PSD_ALIGN_WEIGHT: 0.50
+
