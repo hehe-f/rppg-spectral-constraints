@@ -1,5 +1,7 @@
 # Physiological Spectral Constraints for rPPG
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21977650.svg)](https://doi.org/10.5281/zenodo.21977650)
+
 This repository contains the implementation, experiment configurations, and tabular results for **Physiological Spectral Constraints and Objective Alignment for Heart Rate Estimation from Remote Photoplethysmography**.
 
 The method extends waveform-prediction rPPG backbones with:

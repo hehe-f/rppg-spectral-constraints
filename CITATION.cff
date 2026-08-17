@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite the associated manuscript."
 title: "Physiological Spectral Constraints for rPPG"
 type: software
+doi: "10.5281/zenodo.21977650"
 authors:
   - family-names: Shi
     given-names: Zhenhao
